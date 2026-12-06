@@ -1,0 +1,103 @@
+.myclasses-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(150px);
+  z-index: -1;
+}
+.glow-1 { top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(168, 85, 247, 0.15); }
+
+.myclasses-main {
+  padding: 40px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.myclasses-header {
+  margin-bottom: 40px;
+}
+
+.myclasses-header h1 { font-size: 3rem; margin-bottom: 10px; }
+.myclasses-header p { color: #a1a1aa; font-size: 1.1rem; }
+
+/* Tabs */
+.myclasses-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 15px;
+}
+
+.tab {
+  background: transparent;
+  color: #a1a1aa;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+.tab:hover { color: white; background: rgba(255,255,255,0.05); }
+.tab.active { color: white; background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.3); }
+
+/* Grid */
+.class-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+}
+
+.class-list-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.class-list-card:hover { transform: translateY(-5px); border-color: rgba(168, 85, 247, 0.4); }
+
+.list-card-image {
+  height: 120px;
+  position: relative;
+  padding: 15px;
+}
+
+.live-badge {
+  background: rgba(0,0,0,0.7);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.list-card-body { padding: 20px; }
+.list-card-body h3 { font-size: 1.2rem; margin-bottom: 5px; }
+.list-card-body p { color: #a1a1aa; font-size: 0.85rem; margin-bottom: 20px; }
+
+.list-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.list-card-footer span {
+  color: #71717a;
+  font-size: 0.85rem;
+}
+
+.small-btn {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+}

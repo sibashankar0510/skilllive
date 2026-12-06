@@ -1,0 +1,109 @@
+.home-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(150px);
+  z-index: -1;
+}
+.glow-1 { top: -100px; left: -100px; background: rgba(168, 85, 247, 0.3); }
+.glow-2 { bottom: 100px; right: -100px; background: rgba(236, 72, 153, 0.2); }
+
+.hero {
+  text-align: center;
+  padding: 100px 20px 60px;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 40px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #c084fc, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.classes-section {
+  padding: 40px 80px;
+}
+
+.classes-section h2 {
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.class-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.class-card:hover { transform: translateY(-5px); }
+
+.card-image {
+  height: 180px;
+  position: relative;
+  padding: 15px;
+}
+
+.live-badge {
+  background: rgba(0,0,0,0.6);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  border: 1px solid #ef4444;
+}
+
+.card-footer {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.home-container{isolation:isolate}
+.glow{pointer-events:none}
+@media(max-width:960px){.hero-title{font-size:clamp(3rem,7vw,4rem)}.classes-section{padding:36px clamp(24px,5vw,60px)}.classes-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}}
+@media(max-width:680px){.hero{padding:72px 16px 42px}.hero-title{font-size:clamp(2.2rem,9vw,3.2rem)}.hero-buttons{flex-wrap:wrap;gap:12px}.btn-primary,.btn-secondary{padding:13px 20px}.classes-section{padding:30px 16px}.classes-grid{grid-template-columns:1fr;gap:16px}.card-image{height:150px}}

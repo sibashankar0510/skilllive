@@ -1,0 +1,43 @@
+/* 1. Changed the import to Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* 2. Changed the font-family to Inter */
+  font-family: 'Inter', sans-serif; 
+}
+
+body {
+  background-color: #0b0c10;
+  color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased; /* Makes text look sharper on Mac/Windows */
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; outline: none; font-family: 'Inter', sans-serif; }
+.route-loading{min-height:100vh;display:grid;place-items:center;color:#d4d4d8;background:#0b0c10}
+.form-error,.explore-error,.classes-error{color:#ff8a9e;margin:12px 0}
+.explore-state{color:#a1a1aa;margin:18px 0}
+@media(max-width:760px){
+  .explore-main,.myclasses-main,.details-main,.leaderboard-main,.admin-main{padding-left:20px;padding-right:20px}
+  .filter-bar,.form-row,.details-content,.class-main{flex-direction:column}
+  .filter-bar>*{width:100%}
+  .classes-grid,.class-list-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .info-grid{grid-template-columns:1fr}
+  .profile-header{flex-wrap:wrap;padding-left:20px;padding-right:20px}
+  .header-actions{width:100%;padding-bottom:0}
+  .stats-bar{flex-wrap:wrap;gap:16px;padding:18px 20px}
+  .profile-tabs{padding:0 20px;gap:18px;overflow-x:auto}
+  .profile-content{padding:20px}
+  .bento-grid,.admin-grid{grid-template-columns:1fr}
+  .admin-main,.leaderboard-main{padding-top:28px}
+  .admin-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .podium-container{gap:8px}.podium-item{width:33%}.podium-avatar{width:68px;height:68px}
+  .rank-1 .podium-avatar{width:82px;height:82px}
+  .table-row{padding:12px;gap:8px;flex-wrap:wrap}.col-streak,.col-classes{width:auto}.col-trend{margin-right:0}
+  .classroom-container{height:auto;min-height:100vh;padding:12px}.class-main{min-height:70vh}.chat-sidebar{width:100%;min-height:220px}
+}
+@media(max-width:520px){.create-card,.feedback-card{padding:26px 18px}.class-list-grid{grid-template-columns:1fr}.section-title{align-items:flex-start;gap:12px;flex-direction:column}}

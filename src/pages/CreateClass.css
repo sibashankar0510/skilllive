@@ -1,0 +1,60 @@
+.create-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(150px);
+  z-index: -1;
+}
+.glow-1 { top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(168, 85, 247, 0.15); }
+
+.create-main {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.create-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.create-card h1 { margin-bottom: 10px; }
+.create-card p { color: #a1a1aa; margin-bottom: 30px; }
+
+.create-form { display: flex; flex-direction: column; gap: 20px; }
+.form-row { display: flex; gap: 20px; }
+.form-row .form-group { flex: 1; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label { font-size: 0.9rem; color: #d4d4d8; }
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px;
+  border-radius: 10px;
+  color: white;
+  font-family: inherit;
+  outline: none;
+}
+
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+  border-color: #a855f7;
+}
+
+.submit-btn { margin-top: 10px; width: 100%; }

@@ -1,0 +1,124 @@
+.details-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(150px);
+  z-index: -1;
+}
+.glow-1 { top: -100px; left: -100px; background: rgba(168, 85, 247, 0.2); }
+
+.details-main {
+  padding: 60px 80px;
+}
+
+.details-content {
+  display: flex;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.details-info {
+  flex: 2;
+}
+
+.level-badge {
+  background: rgba(168, 85, 247, 0.2);
+  color: #d8b4fe;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.details-info h1 {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+.instructor {
+  color: #a1a1aa;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+.description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #d4d4d8;
+  margin-bottom: 40px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.info-item {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-item span {
+  color: #a1a1aa;
+  font-size: 0.9rem;
+}
+
+.info-item p {
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.join-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 20px;
+  height: fit-content;
+  text-align: center;
+}
+
+.join-card h2 {
+  margin-bottom: 15px;
+}
+
+.join-card p {
+  color: #a1a1aa;
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+}
+
+.join-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.report-btn {
+  display: block;
+  width: 100%;
+  font-size: 0.9rem;
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.report-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
