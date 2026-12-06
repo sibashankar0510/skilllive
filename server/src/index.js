@@ -13,9 +13,10 @@ import { startScheduler } from './services/scheduler.js';
 
 const app = express();
 app.set('trust proxy', 1); // Render sits behind a proxy; needed for correct rate-limit IPs
+
 app.use(helmet());
 app.use(cors({
-  origin(origin, cb) { // allow same-origin tools (no Origin header) and configured frontends only
+  origin(origin, cb) {
     if (!origin || env.clientUrls.includes(origin)) return cb(null, true);
     cb(new Error('Origin not allowed by CORS'));
   },
@@ -23,9 +24,14 @@ app.use(cors({
 app.use(express.json({ limit: '100kb' }));
 
 app.get('/health', async (_req, res) => {
-  try { await pool.query('SELECT 1'); res.json({ status: 'ok', db: 'up', livekit: livekitConfigured() ? 'configured' : 'not-configured' }); }
-  catch { res.status(503).json({ status: 'degraded', db: 'down' }); }
+  try { 
+    await pool.query('SELECT 1'); 
+    res.json({ status: 'ok', db: 'up', livekit: livekitConfigured() ? 'configured' : 'not-configured' }); 
+  } catch { 
+    res.status(503).json({ status: 'degraded', db: 'down' }); 
+  }
 });
+
 app.use('/api', apiLimiter, api);
 app.use(notFoundHandler);
 app.use(errorHandler);
@@ -35,10 +41,18 @@ initSockets(server);
 
 async function main() {
   if (process.env.AUTO_MIGRATE !== 'false') await migrate();
-  server.listen(env.port, () => console.log(`[skilllive] API + sockets on :${env.port} (${env.isProd ? 'production' : 'development'}) · LiveKit ${livekitConfigured() ? 'configured' : 'NOT configured'}`));
+  
+  server.listen(env.port, () => {
+    console.log(`[skilllive] API + sockets on :${env.port} (${env.isProd ? 'production' : 'development'}) · LiveKit ${livekitConfigured() ? 'configured' : 'NOT configured'}`);
+  });
+  
   startScheduler();
 }
-main().catch((e) => { console.error('[fatal]', e); process.exit(1); });
+
+main().catch((e) => { 
+  console.error('[fatal]', e); 
+  process.exit(1); 
+});
 
 const shutdown = () => server.close(() => pool.end().then(() => process.exit(0)));
 process.on('SIGTERM', shutdown);

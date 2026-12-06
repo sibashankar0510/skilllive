@@ -1,27 +1,34 @@
-import pg from 'pg';
-import { env } from './env.js';
+import 'dotenv/config';
 
-export const pool = new pg.Pool({
-  connectionString: env.databaseUrl,
-  ssl: env.databaseSsl ? { rejectUnauthorized: false } : undefined,
-  max: 10,
-});
-pool.on('error', (e) => console.error('[db] idle client error', e.message));
+export const env = {
+  port: process.env.PORT || 4000,
+  isProd: process.env.NODE_ENV === 'production',
+  
+  // Database settings
+  databaseUrl: process.env.DATABASE_URL,
+  databaseSsl: process.env.DATABASE_SSL === 'true',
+  
+  // Security
+  jwtSecret: process.env.JWT_SECRET,
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  
+  // Frontend URLs (Support for multiple URLs comma-separated)
+  clientUrls: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',').map(url => url.trim()) : ['http://localhost:5173'],
+  
+  // LiveKit (Video calling)
+  livekitUrl: process.env.LIVEKIT_URL,
+  livekitApiKey: process.env.LIVEKIT_API_KEY,
+  livekitApiSecret: process.env.LIVEKIT_API_SECRET,
+  
+  // SMTP (Email)
+  smtpHost: process.env.SMTP_HOST,
+  smtpPort: parseInt(process.env.SMTP_PORT || '587', 10),
+  smtpUser: process.env.SMTP_USER,
+  smtpPass: process.env.SMTP_PASS,
+  smtpFrom: process.env.SMTP_FROM,
+};
 
-export const query = (text, params) => pool.query(text, params);
-
-/** Run fn(client) inside a transaction. */
-export async function tx(fn) {
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-    const out = await fn(client);
-    await client.query('COMMIT');
-    return out;
-  } catch (e) {
-    await client.query('ROLLBACK').catch(() => {});
-    throw e;
-  } finally {
-    client.release();
-  }
-}
+// Check if LiveKit is fully configured
+export const livekitConfigured = () => {
+  return Boolean(env.livekitUrl && env.livekitApiKey && env.livekitApiSecret);
+};
