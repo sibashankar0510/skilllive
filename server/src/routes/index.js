@@ -27,6 +27,7 @@ a.post('/reset-password', authLimiter, validate(auth.schemas.reset), ah(auth.res
 a.get('/me', requireAuth, ah(auth.me));
 a.post('/change-password', requireAuth, authLimiter, validate(auth.schemas.change), ah(auth.changePassword));
 api.use('/auth', a);
+
 // ── /api/faculty (application and admin approval)
 const f = Router();
 f.use(requireAuth);
@@ -35,14 +36,13 @@ f.post('/applications', writeLimiter, validate(faculty.schemas.apply), ah(facult
 f.get('/applications', requireRole('moderator','admin'), ah(faculty.queue));
 f.patch('/applications/:id', requireRole('moderator','admin'), writeLimiter, validate(faculty.schemas.review), ah(faculty.review));
 api.use('/faculty', f);
+
 const admin = Router();
 admin.use(requireAuth, requireRole('admin'));
 admin.get('/moderators', ah(moderators.list));
 admin.post('/moderators', writeLimiter, validate(moderators.schemas.grant), ah(moderators.grant));
 admin.delete('/moderators/:id', writeLimiter, ah(moderators.remove));
 api.use('/admin', admin);
-
-
 
 // ── /api/users
 const u = Router();
@@ -125,11 +125,11 @@ n.post('/:id/read', ah(notifications.markRead));
 api.use('/notifications', n);
 
 // ── /api/feedback
-const f = Router();
-f.use(requireAuth);
-f.post('/', writeLimiter, validate(feedback.schemas.create), ah(feedback.create));
-f.get('/class/:classId', ah(feedback.forClass));
-api.use('/feedback', f);
+const fb = Router();  // FIXED: Changed 'f' to 'fb' here
+fb.use(requireAuth);
+fb.post('/', writeLimiter, validate(feedback.schemas.create), ah(feedback.create));
+fb.get('/class/:classId', ah(feedback.forClass));
+api.use('/feedback', fb);
 
 // ── /api/reports
 const rp = Router();
